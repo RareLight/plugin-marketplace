@@ -7,10 +7,8 @@
     {
       "name": "prompt-workshop",
       "source": {
-        "source": "git-subdir",
-        "url": "https://github.com/RareLight/prompt-workshop.git",
-        "path": "./plugin",
-        "ref": "main"
+        "source": "local",
+        "path": "./plugins/prompt-workshop"
       },
       "policy": {
         "installation": "AVAILABLE",
@@ -21,10 +19,8 @@
     {
       "name": "rl-project-realignment",
       "source": {
-        "source": "git-subdir",
-        "url": "https://github.com/RareLight/project-realignment.git",
-        "path": "./plugin",
-        "ref": "main"
+        "source": "local",
+        "path": "./plugins/rl-project-realignment"
       },
       "policy": {
         "installation": "AVAILABLE",
