@@ -9,7 +9,7 @@
       "source": {
         "source": "git-subdir",
         "url": "https://github.com/RareLight/prompt-workshop.git",
-        "path": "./dist/prompt-workshop",
+        "path": "./plugin",
         "ref": "main"
       },
       "policy": {

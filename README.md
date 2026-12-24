@@ -1,11 +1,11 @@
 # RareLight Plugins
 
-This [catalog](.agents/plugins/marketplace.json) points to independently maintained, skills-only plugins. Each entry follows the plugin repository’s `main` branch.
+This [catalog](.agents/plugins/marketplace.json) installs the `plugin/` directory from each repository’s `main` branch. Follow a plugin name for usage instructions or open the package to inspect its manifest, artwork and skills.
 
-| Plugin | Installable directory | Skills |
-| --- | --- | --- |
-| [Prompt Workshop](https://github.com/RareLight/prompt-workshop/tree/main/dist/prompt-workshop) | `dist/prompt-workshop/` | Build and review prompts |
-| [Project Realignment](https://github.com/RareLight/project-realignment/tree/main/plugin) | `plugin/` | Coordinate project, architecture, code and scope reviews |
+| Plugin | Package | Skills | Validation |
+| --- | --- | --- | --- |
+| [Prompt Workshop](https://github.com/RareLight/prompt-workshop#readme) | [`plugin/`](https://github.com/RareLight/prompt-workshop/tree/main/plugin) | Build and review prompts | [Guide](https://github.com/RareLight/prompt-workshop/blob/main/evaluations/README.md) |
+| [Project Realignment](https://github.com/RareLight/project-realignment#readme) | [`plugin/`](https://github.com/RareLight/project-realignment/tree/main/plugin) | Coordinate project, architecture, code and scope reviews | [Guide](https://github.com/RareLight/project-realignment/blob/main/evaluations/README.md) |
 
 ## ChatGPT workspace
 
@@ -28,9 +28,16 @@ On web, desktop and iOS, select the same workspace and install each plugin from 
 
 ```sh
 codex plugin marketplace add RareLight/plugin-marketplace
-codex plugin marketplace list
+codex plugin list --marketplace rarelight --available --json
+```
+
+Install either plugin by its catalog ID.
+
+```sh
+codex plugin add prompt-workshop@rarelight
+codex plugin add rl-project-realignment@rarelight
 ```
 
 ## Maintenance
 
-Publish complete plugin packages in their own repositories. For a new plugin, add a `git-subdir` entry with its manifest name, GitHub URL, directory, branch, policy and category. Verify that the target contains the manifest, skills and all referenced files before merging. Review sync results after each release.
+Publish each package in its own repository first. For a new plugin, add a `git-subdir` entry with its manifest name, GitHub URL, `./plugin` path, branch, policy and category. Verify that `plugin/plugin.json`, `plugin/skills/` and all referenced assets are present on GitHub. Keep evaluation tools outside the installable directory. Review sync results after each release.
