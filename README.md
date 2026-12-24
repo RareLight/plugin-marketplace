@@ -46,23 +46,17 @@ To refresh an existing catalog, run `codex plugin marketplace upgrade rarelight`
 
 ## Maintenance
 
-Edit and test each plugin in its own source repository. This marketplace contains release copies. Publishing a new source commit alone leaves the catalog unchanged.
+Edit each plugin in its own repository. To publish, increase the stable `MAJOR.MINOR.PATCH` version in `plugin/plugin.json`, update the README and changelog, and push to `main`. A push with multiple commits publishes the version at the tip. Each plugin has its own version sequence.
 
-After pushing the release, use a clean source checkout at the published commit. From the marketplace root, export only its tracked `plugin/` files. For example, adjust the path below for your Prompt Workshop checkout.
+1. The source workflow validates the package and runs its tests. Pull requests, other branches and unchanged versions skip publishing.
+2. A separate job uses the plugin’s marketplace deploy key to run [the publisher](.github/scripts/publish.py). It checks the source commit against the source repository’s `main` history, copies the exact `plugin/` Git tree and updates the version link above. A concurrent update triggers a retry against the new marketplace tip. An equal or older version leaves the catalog intact.
+3. The [marketplace workflow](.github/workflows/release.yml) tests the release scripts and publishes a [GitHub Release](https://github.com/RareLight/plugin-marketplace/releases) with an installable ZIP. The tag and filename include the plugin ID and version, for example `prompt-workshop-v0.9.3.zip`. The ZIP opens directly to `plugin.json`, `assets/` and `skills/`.
 
-```sh
-repo="../Plugins/Prompt Workshop"
-name="prompt-workshop"
-git -C "$repo" rev-parse HEAD
-git -C "$repo" archive HEAD:plugin | tar -xf - -C "plugins/$name"
-git add -- "plugins/$name"
-git -C "$repo" rev-parse HEAD:plugin
-git rev-parse "$(git write-tree):plugins/$name"
-```
+If the source checks or publication fail, fix the problem and run the source package workflow manually on `main`. It revalidates the current commit and publishes only if its version exceeds the marketplace copy. If the catalog updated but the ZIP failed, rerun the failed marketplace push run. Existing published releases are skipped and a matching draft can resume. Refresh the marketplace and check the installed version after publication.
 
-The last two commands must print the same Git tree ID. If files were removed upstream, inspect the differences and remove only the obsolete copies before staging again. Update the version and commit link above. Keep catalog paths local to this repository so previews can read the package assets.
+Each source repository stores a different SSH private key in its `MARKETPLACE_DEPLOY_KEY` Actions secret. Each corresponding public key has write access to this entire marketplace repository. Keep access to both repositories’ workflow files restricted. Rotate each key separately and revoke its marketplace deploy key when retiring a publisher.
 
-Verify both listings before installation, then install and check the versions and skills. Commit the verified packages and documentation together. Review workspace sync results after publishing.
+Run `python3 -B -m unittest discover -s .github/scripts -v` for offline publication tests. The manual marketplace workflow runs those tests without releasing anything.
 
 ## License
 
