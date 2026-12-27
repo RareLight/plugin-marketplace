@@ -13,7 +13,7 @@ from release import release
 
 
 REPO = "RareLight/project-realignment"
-NAME = "rl-project-realignment"
+NAME = "project-realignment"
 FOLDER = f"plugins/{NAME}"
 
 
@@ -39,8 +39,8 @@ class PublishTests(unittest.TestCase):
         self.write("plugin/skills/review/SKILL.md", "Review")
         self.source = self.commit()
 
-    def manifest(self, number):
-        return json.dumps({"name": NAME, "version": number, "repository": f"https://github.com/{REPO}",
+    def manifest(self, number, name=NAME):
+        return json.dumps({"name": name, "version": number, "repository": f"https://github.com/{REPO}",
                            "description": "Test", "extensions": {"com.openai": {"interface": {
                                "displayName": "Project Realignment"}}}})
 
@@ -72,6 +72,21 @@ class PublishTests(unittest.TestCase):
         Path("plugin/link").symlink_to("plugin.json")
         with self.assertRaisesRegex(ValueError, "regular"):
             build_commit(self.base, REPO, self.commit(), NAME)
+
+    @patch("release.gh")
+    def test_rename_uses_previous_repository_version_and_new_tag(self, gh):
+        old = "legacy-review"
+        Path(FOLDER).rename(f"plugins/{old}")
+        self.write(".agents/plugins/marketplace.json", json.dumps({"plugins": [{"name": old}]}))
+        self.write(f"plugins/{old}/plugin.json", self.manifest("0.9.2", old))
+        before = self.commit()
+        release(before, self.base)
+        gh.assert_not_called()
+        sha = build_commit(self.base, REPO, self.source, NAME)
+        gh.return_value = SimpleNamespace(returncode=1)
+        release(before, sha)
+        self.assertEqual([c.args[:2] for c in gh.call_args_list],
+                         [("view", f"{NAME}-v0.9.10"), ("create", f"{NAME}-v0.9.10")])
 
     @patch("release.gh")
     def test_release_and_retry(self, gh):

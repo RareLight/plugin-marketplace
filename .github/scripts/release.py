@@ -22,13 +22,20 @@ def gh(*args, check=True):
                           stdout=subprocess.PIPE, stderr=None if check else subprocess.PIPE)
 
 
-def release(before, sha):
+def packages(sha):
     catalog = json.loads(git("show", f"{sha}:.agents/plugins/marketplace.json"))
     for entry in catalog["plugins"]:
         name = entry["name"]
+        yield manifest(f"{sha}:plugins/{name}", name)
+
+
+def release(before, sha):
+    # Each source repository publishes one package. Its ID and directory can change together.
+    previous = {p["repository"]: p["version"] for p in packages(before)}
+    for plugin in packages(sha):
+        name = plugin["name"]
         folder = f"plugins/{name}"
-        old = manifest(f"{before}:{folder}", name)["version"]
-        plugin = manifest(f"{sha}:{folder}", name)
+        old = previous[plugin["repository"]]
         new = plugin["version"]
         if version(new) <= version(old):
             continue

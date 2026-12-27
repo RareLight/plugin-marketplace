@@ -17,10 +17,10 @@
       "category": "Productivity"
     },
     {
-      "name": "rl-project-realignment",
+      "name": "project-realignment",
       "source": {
         "source": "local",
-        "path": "./plugins/rl-project-realignment"
+        "path": "./plugins/project-realignment"
       },
       "policy": {
         "installation": "AVAILABLE",

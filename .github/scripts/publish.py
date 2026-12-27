@@ -65,7 +65,7 @@ def build_commit(base, repository, sha, name):
 
 def publish(repository, sha):
     names = {"RareLight/prompt-workshop": "prompt-workshop",
-             "RareLight/project-realignment": "rl-project-realignment"}
+             "RareLight/project-realignment": "project-realignment"}
     name = names[repository]
     if not re.fullmatch("[0-9a-f]{40}", sha):
         raise ValueError("Invalid source commit")
