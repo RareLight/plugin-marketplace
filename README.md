@@ -5,7 +5,7 @@ This [catalog](.agents/plugins/marketplace.json) bundles both plugins so the plu
 | Plugin | Version | Installable package | Skills | Validation |
 | --- | --- | --- | --- | --- |
 | [Prompt Workshop](https://github.com/RareLight/prompt-workshop#readme) | [0.9.2](https://github.com/RareLight/prompt-workshop/tree/17161b3c1f56cfe968ed82279d67342abb41956c/plugin) | [`prompt-workshop`](plugins/prompt-workshop/) | Build and review prompts | [Guide](https://github.com/RareLight/prompt-workshop/blob/main/evaluations/README.md) |
-| [Project Realignment](https://github.com/RareLight/project-realignment#readme) | [0.9.2](https://github.com/RareLight/project-realignment/tree/1e8f241754b2c3ba4d48a64ea37cf654a3b7f25e/plugin) | [`rl-project-realignment`](plugins/rl-project-realignment/) | Coordinate project, architecture, code and scope reviews | [Guide](https://github.com/RareLight/project-realignment/blob/main/evaluations/README.md) |
+| [Project Realignment](https://github.com/RareLight/project-realignment#readme) | [0.9.4](https://github.com/RareLight/project-realignment/tree/5d55040740744b63115f28d8818147ead4585422/plugin) | [`rl-project-realignment`](plugins/rl-project-realignment/) | Coordinate project, architecture, code and scope reviews | [Guide](https://github.com/RareLight/project-realignment/blob/main/evaluations/README.md) |
 
 ## ChatGPT desktop
 
