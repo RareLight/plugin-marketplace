@@ -5,7 +5,7 @@ This [catalog](.agents/plugins/marketplace.json) bundles both plugins so the plu
 | Plugin | Version | Installable package | Best for | Validation |
 | --- | --- | --- | --- | --- |
 | [Prompt Workshop](https://github.com/RareLight/prompt-workshop#readme) | [1.0.1](https://github.com/RareLight/prompt-workshop/tree/c0d6148d469be670ce29716532960b2bf677c798/plugin) | [`prompt-workshop`](plugins/prompt-workshop/) | Building prompts from examples, refining drafts and diagnosing failed outputs | [Guide](https://github.com/RareLight/prompt-workshop/blob/main/evaluations/README.md) |
-| [Project Realignment](https://github.com/RareLight/project-realignment#readme) | [1.1.0](https://github.com/RareLight/project-realignment/tree/def2fa9840d1247ea73956bc6ffb1856ab977b10/plugin) | [`project-realignment`](plugins/project-realignment/) | Reviewing scope, architecture and code, then testing whether changes help | [Guide](https://github.com/RareLight/project-realignment/blob/main/evaluations/README.md) |
+| [Project Realignment](https://github.com/RareLight/project-realignment#readme) | [1.1.1](https://github.com/RareLight/project-realignment/tree/0ae08e0c603d7473975f6e8bc64e0ca96fbd1f27/plugin) | [`project-realignment`](plugins/project-realignment/) | Reviewing scope, architecture and code, then testing whether changes help | [Guide](https://github.com/RareLight/project-realignment/blob/main/evaluations/README.md) |
 
 ## Which plugin should I use?
 
