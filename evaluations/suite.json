@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "framework": "0.2.0",
+  "framework": "0.3.0",
   "project": "plugin-marketplace",
   "adapter": "lab.py",
   "inputs": [".agents/plugins/marketplace.json", "plugins/*/plugin.json", "plugins/*/skills/*/SKILL.md"],
