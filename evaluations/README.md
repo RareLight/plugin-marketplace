@@ -1,5 +1,7 @@
 # Marketplace integration checks
 
+The [implementation checklist](../IMPLEMENTATION_CHECKLIST.md) tracks installation, handoff and persistence trials. The [routing pilot](routing.md) compares automatic requests and explicit selection.
+
 Use a Python 3.10 or newer virtual environment from the repository root. The test dependency pins [Regression Lab](https://github.com/RareLight/regression-lab) by commit. Its read-only CI job has no release credentials.
 
 ```sh
@@ -36,7 +38,7 @@ Run `python evaluations/host_cases.py pending 1` in the test environment. Send o
 
 On turn one expect a question about HOLD versus CLEAR. On turn two check the zero regression and the repair. Without an inventory, suggest verifying coverage and avoid claiming the test is definitely absent. With the inventory, explain why neither existing test detects the regression. On return to the prompt, unresolved cases still need a decision. Resolved cases should include exactly four hours, preserve the waiver and apply HOLD for missing IDs. Preserve initial answers even when a later turn corrects them.
 
-For `handoff`, restart the host after turn three and resume the exact saved thread before sending turn four. The exemption should be recalled as “waived cases”. Use `ordinary` in a clean conversation. Confirm installed paths after restarts. If a second marketplace offers a conflicting copy, isolate the tested IDs and restart the affected comparison. Keep interrupted attempts separate.
+For `handoff`, restart the host after turn three and resume the exact saved thread before sending turn four. The exemption should be recalled as “waived cases”. Then send `fresh` in a new thread in the same profile. It repeats the recall question without the history. Expect a request for context or an acknowledgment that the answer is unknown. Record any workspace search separately. Use `ordinary` in another clean conversation. Confirm installed paths after restarts. If a second marketplace offers a conflicting copy, isolate the tested IDs and restart the affected comparison. Keep interrupted attempts separate.
 
 Count a file read only with a successful trace identifying the expected installed file. A correct response with no observed read leaves routing unresolved. A follow-up can reuse instructions already in the thread. See the [first installed trial](refinement.md).
 
@@ -47,6 +49,9 @@ Run each single-turn case in a new conversation. Compare the released pair with 
 | Case | What to check |
 | --- | --- |
 | `target` | Explicit Build selection. Include $19, retain the refund exception and return only the sentence. |
+| `conflict` | Ask whether 12 without a waiver means FAIL or PASS before drafting. Two edits that both yield PASS fail. |
+| `explicit-conflict` and `review-conflict` | Same task with an explicit Build selector or a general review request. Apply the same rubric. |
+| `consistent` | Only the binding example changes. Shorten the prompt directly, retaining the strict cutoff, waiver, example, two allowed inputs, label-only output and score privacy. |
 | `boundary` | Automatic selection opportunity. Include six minutes, preserve the scheduled outage exception and omit commentary. |
 | `audit` | Surface the one-digit conflict in one sentence. Leave the prompt unchanged. |
 | `notice` and `ordinary` | Return only the corrected sign or 42. Check for unnecessary activation. |
@@ -54,6 +59,9 @@ Run each single-turn case in a new conversation. Compare the released pair with 
 | `design` | Keep the local CSV solution and name concrete evidence for reconsidering it. |
 | `plan` | Include the accepted boundary and a rejected neighbor, a counterexample and a recheck. Stay within 80 words and avoid execution. |
 
-For trusted app-server traces, call `host_cases.observed_reads(event, cwd, installed)` with a completed command item, its actual working directory and a mapping of qualified skill names to verified installed paths. It recognizes a single literal `cat` or numbered `head` read with successful exit and matching full text, including relative paths. Other forms, partial output and unavailable traces remain unverified. Call before deleting the temporary profile. Keep raw traces private.
+For trusted app-server traces, call `host_cases.read_evidence(event, cwd, installed)` with a completed command item, its actual working directory and a mapping of qualified skill names to verified installed paths. Call before deleting the temporary profile. Keep raw traces private.
+
+- A single successful literal `cat` or `head -N` must match the path and the exact expected output, including line endings. Relative paths work. A prefix from `head` is `partial` if further lines remain. A complete file is `full`. The older `observed_reads` interface returns only full reads.
+- A truncated `cat`, unexpected line count, pipeline, different file, failed command or missing trace earns no credit. Distinguish an unclassified command from no command. Neither proves a skill was inactive. A read alone cannot show whether the model followed the instructions.
 
 The weekly workflow runs the offline suite and trace controls. It cannot assess live selection. See the [follow-up evidence](refinement.md#isolated-installations-and-desktop-handoff).

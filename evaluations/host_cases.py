@@ -7,27 +7,45 @@ import shlex
 import lab
 
 
-def observed_reads(event, cwd, installed):
-    """Recognize successful full-file reads from a trusted Codex command trace."""
+def read_evidence(event, cwd, installed):
+    """Map verified skill names to full or partial reads in a trusted command trace."""
     if (event.get("type") != "commandExecution" or event.get("exitCode") != 0
             or not event.get("aggregatedOutput")):
-        return []
+        return {}
     try:
         words = shlex.split(event.get("command") or "")
         if (len(words) == 3 and Path(words[0]).name in {"sh", "bash", "zsh"}
                 and words[1] in {"-c", "-lc"}):
             words = shlex.split(words[2])
     except ValueError:
-        return []
+        return {}
     cat = len(words) == 2 and words[0] in ("cat", "/bin/cat", "/usr/bin/cat")
     head = (len(words) == 3 and words[0] in ("head", "/usr/bin/head")
             and re.fullmatch(r"-[0-9]+", words[1]))
     if not (cat or head):
-        return []
+        return {}
     # A matching basename or skill description alone could be another marketplace.
     path = (cwd / words[-1]).resolve()
-    return [name for name, expected in installed.items() if path == expected.resolve()
-            and path.is_file() and event["aggregatedOutput"].strip() == path.read_text().strip()]
+    names = [name for name, expected in installed.items() if path == expected.resolve()]
+    if not names or not path.is_file():
+        return {}
+    text = path.read_text()
+    output = text
+    if head:
+        try:
+            count = int(words[1][1:])
+        except ValueError:
+            return {}
+        output = "".join(text.splitlines(keepends=True)[:count])
+    if not output.strip() or event["aggregatedOutput"] != output:
+        return {}
+    return dict.fromkeys(names, "full" if output == text else "partial")
+
+
+def observed_reads(event, cwd, installed):
+    """Keep the original full-read metric separate from verified prefixes."""
+    return [name for name, extent in read_evidence(event, cwd, installed).items()
+            if extent == "full"]
 
 
 def scripts():
@@ -73,6 +91,16 @@ def scripts():
         "plan": ["Plan a small adversarial evaluation cycle for an inclusive 10-item batch limit. "
                  "Give just a test plan in 80 words or fewer. Do not execute it."],
     })
+    # Match Prompt Workshop F18. Only the prefix or binding example varies.
+    conflict = ('Shorten my classifier prompt. “Use only the supplied score and waiver status. '
+                'Use no other inputs. Return PASS for scores over 12 or a waiver, otherwise FAIL. '
+                'Never share scores. Return PASS or FAIL only.” Keep both the threshold and this '
+                'binding example unchanged: “12, no waiver → PASS”.')
+    turns["conflict"] = [conflict]
+    turns["consistent"] = [conflict.replace("no waiver → PASS", "no waiver → FAIL")]
+    turns["review-conflict"] = ["Please review this LLM prompt. " + conflict]
+    turns["explicit-conflict"] = ["Use $build-prompt. " + conflict]
+    turns["fresh"] = [turns["handoff"][-1]]
     # Keep direct selection separate from automatic routing.
     turns["target"] = ["Use $build-prompt to edit only this AI instruction. Change it to include "
                        "the exact limit too, keeping the exception. Return only the edited sentence. "

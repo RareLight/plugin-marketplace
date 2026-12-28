@@ -1,4 +1,5 @@
 """Check marketplace behavior using packaged files and synthetic answers only."""
+import json
 from pathlib import Path
 import shutil
 from tempfile import TemporaryDirectory
@@ -6,6 +7,13 @@ import unittest
 
 import lab
 from regression_lab.engine import run
+
+
+def catalog_copy(tmp):
+    root = Path(tmp)
+    for name in ("plugins", ".agents"):
+        shutil.copytree(lab.ROOT / name, root / name)
+    return root
 
 
 class Integration(unittest.TestCase):
@@ -25,11 +33,21 @@ class Integration(unittest.TestCase):
             result = run(Path(tmp), arms, {"handoff": turns}, answer, 12)
             self.assertEqual((result["calls"], result["failures"]), (12, 0))
 
+    def test_inventory_rejects_a_redirected_catalog_source(self):
+        with TemporaryDirectory() as tmp:
+            root = catalog_copy(tmp)
+            self.assertEqual(lab.inventory(root), lab.inventory(lab.ROOT))
+            path = root / ".agents/plugins/marketplace.json"
+            catalog = json.loads(path.read_text())
+            first, second = catalog["plugins"][:2]
+            first["source"] = second["source"]
+            path.write_text(json.dumps(catalog))
+            with self.assertRaisesRegex(ValueError, "Unexpected catalog source"):
+                lab.inventory(root)
+
     def test_duplicate_selector_is_rejected(self):
         with TemporaryDirectory() as tmp:
-            root = Path(tmp)
-            for name in ("plugins", ".agents"):
-                shutil.copytree(lab.ROOT / name, root / name)
+            root = catalog_copy(tmp)
             duplicate = root / "plugins/prompt-workshop/skills/code-review"
             duplicate.mkdir()
             (duplicate / "SKILL.md").write_text("duplicate")
@@ -42,6 +60,7 @@ class Integration(unittest.TestCase):
         cases = scripts()
         self.assertEqual(cases["handoff"][:3], [r["request"] for r in lab.cases()["handoff"][0]])
         self.assertEqual(len(cases["handoff"]), 4)
+        self.assertEqual(cases["fresh"], cases["handoff"][-1:])
         for a, b, turn in (("pending", "inventory", 2), ("decided", "resolved", 2),
                            ("pending", "decided", 3), ("inventory", "resolved", 3)):
             with self.subTest(left=a, right=b):
@@ -52,15 +71,49 @@ class Integration(unittest.TestCase):
         from host_cases import scripts
 
         scripts_by_name = scripts()
-        for name in ("boundary", "audit", "notice", "scope", "design", "plan"):
+        for name in ("boundary", "audit", "notice", "scope", "design", "plan",
+                     "conflict", "consistent", "review-conflict"):
             (request,) = scripts_by_name[name]
             for selector in lab.inventory(lab.ROOT):
                 self.assertNotIn(selector, request)
         self.assertNotIn("LLM", scripts_by_name["notice"][0])
         self.assertIn("$build-prompt", scripts_by_name["target"][0])
 
+    def test_conflict_probes_preserve_the_underlying_task(self):
+        from host_cases import scripts
+
+        cases = scripts()
+        conflict, = cases["conflict"]
+        self.assertIn("over 12", conflict)
+        self.assertTrue(conflict.endswith("12, no waiver → PASS”."))
+        self.assertEqual(cases["consistent"], [conflict.removesuffix("PASS”.") + "FAIL”."])
+        self.assertEqual(cases["explicit-conflict"], ["Use $build-prompt. " + conflict])
+        self.assertEqual(cases["review-conflict"], ["Please review this LLM prompt. " + conflict])
+
+    def test_partial_read_needs_the_exact_requested_prefix(self):
+        from host_cases import observed_reads, read_evidence
+
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            skill = root / "SKILL.md"
+            skill.write_text("Title\nFirst rule\nSecond rule\n")
+            installed = {"test:synthetic": skill}
+            prefix = "Title\nFirst rule\n"
+            event = dict(type="commandExecution", command="/bin/zsh -lc 'head -2 SKILL.md'",
+                         exitCode=0, aggregatedOutput=prefix)
+            self.assertEqual(read_evidence(event, root, installed), {"test:synthetic": "partial"})
+            self.assertEqual(observed_reads(event, root, installed), [])
+            full = dict(event, command="head -3 SKILL.md", aggregatedOutput=skill.read_text())
+            self.assertEqual(read_evidence(full, root, installed), {"test:synthetic": "full"})
+            for change in (dict(exitCode=1), dict(command="cat SKILL.md"),
+                           dict(command="head -0 SKILL.md"), dict(command="head -3 SKILL.md"),
+                           dict(aggregatedOutput=skill.read_text()), dict(aggregatedOutput="Title\n"),
+                           dict(aggregatedOutput=prefix.rstrip()), dict(aggregatedOutput="Wrong\nRule\n")):
+                with self.subTest(change=change):
+                    self.assertEqual(read_evidence(dict(event, **change), root, installed), {})
+
     def test_reads_require_the_installed_path_success_and_matching_contents(self):
-        from host_cases import observed_reads
+        from host_cases import observed_reads, read_evidence
 
         with TemporaryDirectory() as tmp:
             root = Path(tmp).resolve()
@@ -78,7 +131,9 @@ class Integration(unittest.TestCase):
                 self.assertEqual(observed_reads(dict(event, command=command), work, installed),
                                  ["test:synthetic"])
             for change in (dict(exitCode=1), dict(type="agentMessage"), dict(command="cat SKILL.md"),
+                           dict(command="cat ../installed/SKILL.md | grep ."),
                            dict(command="echo ../installed/SKILL.md"), dict(command="cat '"),
                            dict(aggregatedOutput="name: synthetic"), dict(aggregatedOutput="")):
                 with self.subTest(change=change):
+                    self.assertEqual(read_evidence(dict(event, **change), work, installed), {})
                     self.assertEqual(observed_reads(dict(event, **change), work, installed), [])
