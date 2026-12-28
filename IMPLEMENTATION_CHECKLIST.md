@@ -1,6 +1,6 @@
 # Plugin Marketplace implementation checklist
 
-The [draft decision register](DECISIONS.md#skill-selection-and-partial-file-reads) separates answer quality from evidence of file access.
+The draft register separates [skill access](DECISIONS.md#skill-selection-and-partial-file-reads) from [conversation continuity and desktop restart](DECISIONS.md#handoff-continuity-and-desktop-restart).
 
 **Completed pilot.** The [routing report](evaluations/routing.md) records the installed comparisons, interruptions and decision to retain both released packages. Use the [Regression Lab plan](https://github.com/RareLight/regression-lab/blob/main/IMPLEMENTATION_CHECKLIST.md) for matched comparisons. Keep installation, routing evidence, persistent conversations and publication checks in the marketplace.
 
