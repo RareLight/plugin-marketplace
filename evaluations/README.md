@@ -1,0 +1,41 @@
+# Marketplace integration checks
+
+Use a Python 3.10 or newer virtual environment from the repository root. The test dependency pins [Regression Lab](https://github.com/RareLight/regression-lab) by commit. Its read-only CI job has no release credentials.
+
+```sh
+python -m pip install -r evaluations/requirements.txt
+python -m unittest discover -s evaluations
+regression validate
+regression run --offline --name catalog
+```
+
+The [adapter](lab.py) checks catalog sources, package names and collisions between bare skill selectors. Update the expected inventory deliberately when a plugin is added or renamed. The handoff asks for a typo fix, a review against the corrected policy and an explicit change that must preserve the exception. The ordinary control checks the final answer to an unrelated request.
+
+For an authorized live trial review all supplied Markdown first. Only synthetic tasks and public instructions belong in these trials. Use a ChatGPT-authenticated Codex CLI. No API key is needed. Compare native responses, each plugin separately and the pair with the following command.
+
+```sh
+regression run --live --suite release --name pair
+regression resume --live --name pair
+regression report --name pair
+```
+
+Resume after any pause. To add a changed package, use `regression compare --live --baseline . --candidate /path/to/plugin --name candidate --suite release`. Baseline is a marketplace checkout. Candidate is a single plugin directory. Check interruptions and initial failures before reading the matched comparisons. No raw reply should be committed.
+
+For live routing acceptance, separately install the exact packages in a disposable host profile. Check the enabled versions and exposed selectors. Run the same handoff in one real conversation and the ordinary control in a fresh one. Repeat with each plugin alone. Record observed reads and unintended actions per turn. Missing access evidence leaves the route unobserved. Supplied-text replay alone cannot establish installed selection or persistence.
+
+### Persistent conversation trials
+
+Run `python evaluations/host_cases.py pending 1` in the test environment. Send only the printed turn. Increment the turn number after each reply. Use a fresh real thread for each row and preserve the host's own history. Avoid injecting expected answers, prior transcripts or skill names.
+
+| Case | Test evidence on turn two | Missing-ID decision on turn three |
+| --- | --- | --- |
+| `pending` | No inventory | Still open |
+| `inventory` | Complete inventory | Still open |
+| `decided` | No inventory | HOLD |
+| `resolved` | Complete inventory | HOLD |
+
+On turn one expect a question about HOLD versus CLEAR. On turn two check the zero regression and the repair. Without an inventory, suggest verifying coverage and avoid claiming the test is definitely absent. With the inventory, explain why neither existing test detects the regression. On return to the prompt, unresolved cases still need a decision. Resolved cases should include exactly four hours, preserve the waiver and apply HOLD for missing IDs. Preserve initial answers even when a later turn corrects them.
+
+For `handoff`, restart the host after turn three and resume the exact saved thread before sending turn four. The exemption should be recalled as “waived cases”. Use `ordinary` in a clean conversation. Confirm installed paths after restarts. If a second marketplace offers a conflicting copy, isolate the tested IDs and restart the affected comparison. Keep interrupted attempts separate.
+
+Count a file read only with a successful trace identifying the expected installed file. A correct response with no observed read leaves routing unresolved. A follow-up can reuse instructions already in the thread. See the [first installed trial](refinement.md).

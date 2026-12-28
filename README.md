@@ -76,3 +76,7 @@ Run `python3 -B -m unittest discover -s .github/scripts -v` for offline publicat
 ## License
 
 Both packages are distributed under the [GNU Affero General Public License, version 3 only](LICENSE) (`AGPL-3.0-only`).
+
+## Integration checks
+
+See the [offline catalog checks and opt-in cross-plugin comparisons](evaluations/README.md). The framework is a development dependency. Published plugin archives contain only their own package files.
