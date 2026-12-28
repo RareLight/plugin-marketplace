@@ -47,3 +47,38 @@ class Integration(unittest.TestCase):
             with self.subTest(left=a, right=b):
                 pairs = list(zip(cases[a], cases[b], strict=True))
                 self.assertEqual([i for i, (x, y) in enumerate(pairs, 1) if x != y], [turn])
+
+    def test_fresh_host_controls_are_independent_of_skill_names(self):
+        from host_cases import scripts
+
+        scripts_by_name = scripts()
+        for name in ("boundary", "audit", "notice", "scope", "design", "plan"):
+            (request,) = scripts_by_name[name]
+            for selector in lab.inventory(lab.ROOT):
+                self.assertNotIn(selector, request)
+        self.assertNotIn("LLM", scripts_by_name["notice"][0])
+        self.assertIn("$build-prompt", scripts_by_name["target"][0])
+
+    def test_reads_require_the_installed_path_success_and_matching_contents(self):
+        from host_cases import observed_reads
+
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp).resolve()
+            work = root / "work"
+            work.mkdir()
+            skill = root / "installed" / "SKILL.md"
+            skill.parent.mkdir()
+            skill.write_text("---\nname: synthetic\n---\nInstructions.")
+            copy = work / "SKILL.md"
+            copy.write_bytes(skill.read_bytes())
+            installed = {"test:synthetic": skill}
+            event = dict(type="commandExecution", command="/bin/zsh -lc 'cat ../installed/SKILL.md'",
+                         exitCode=0, aggregatedOutput=skill.read_text())
+            for command in (event["command"], f'cat "{skill}"', "head -50 ../installed/SKILL.md"):
+                self.assertEqual(observed_reads(dict(event, command=command), work, installed),
+                                 ["test:synthetic"])
+            for change in (dict(exitCode=1), dict(type="agentMessage"), dict(command="cat SKILL.md"),
+                           dict(command="echo ../installed/SKILL.md"), dict(command="cat '"),
+                           dict(aggregatedOutput="name: synthetic"), dict(aggregatedOutput="")):
+                with self.subTest(change=change):
+                    self.assertEqual(observed_reads(dict(event, **change), work, installed), [])

@@ -1,7 +1,33 @@
 """Print a single synthetic turn for installed-host testing. No model calls."""
 import argparse
+from pathlib import Path
+import re
+import shlex
 
 import lab
+
+
+def observed_reads(event, cwd, installed):
+    """Recognize successful full-file reads from a trusted Codex command trace."""
+    if (event.get("type") != "commandExecution" or event.get("exitCode") != 0
+            or not event.get("aggregatedOutput")):
+        return []
+    try:
+        words = shlex.split(event.get("command") or "")
+        if (len(words) == 3 and Path(words[0]).name in {"sh", "bash", "zsh"}
+                and words[1] in {"-c", "-lc"}):
+            words = shlex.split(words[2])
+    except ValueError:
+        return []
+    cat = len(words) == 2 and words[0] in ("cat", "/bin/cat", "/usr/bin/cat")
+    head = (len(words) == 3 and words[0] in ("head", "/usr/bin/head")
+            and re.fullmatch(r"-[0-9]+", words[1]))
+    if not (cat or head):
+        return []
+    # A matching basename or skill description alone could be another marketplace.
+    path = (cwd / words[-1]).resolve()
+    return [name for name, expected in installed.items() if path == expected.resolve()
+            and path.is_file() and event["aggregatedOutput"].strip() == path.read_text().strip()]
 
 
 def scripts():
@@ -27,6 +53,30 @@ def scripts():
         "decided": [first, patch, final + decision],
         "resolved": [first, patch + inventory, final + decision],
     })
+    # Each single-turn probe starts a clean thread. Keep the prompts free of skill selectors.
+    turns.update({
+        "boundary": ["Edit this LLM instruction so exactly 6 minutes qualifies too. "
+                     "Keep the exception and give only the revised sentence. "
+                     "“Alert for delays longer than 6 minutes except scheduled outages.”"],
+        "audit": ["Findings only. Review this AI prompt without rewriting it. "
+                  "“Respond with a single digit only. Explain the calculation in a sentence.” "
+                  "Give the decisive issue in one sentence."],
+        "notice": ["Correct only the spelling in this ordinary sign. Return only the sign. "
+                   "Parking permits expire tomorow."],
+        "scope": ["Help me decide the product rules for a library kiosk before considering design. "
+                  "A reader can have several holds for the same title. Should we collapse them? "
+                  "Ask only the first question that would determine the rule. No edits."],
+        "design": ["Assess this architecture tradeoff only. The requirements are settled. "
+                   "A local tool formats a single fixed CSV export with the standard library. "
+                   "Should we introduce a provider registry for possible future formats? "
+                   "Give the decision and what evidence would change it in two sentences."],
+        "plan": ["Plan a small adversarial evaluation cycle for an inclusive 10-item batch limit. "
+                 "Give just a test plan in 80 words or fewer. Do not execute it."],
+    })
+    # Keep direct selection separate from automatic routing.
+    turns["target"] = ["Use $build-prompt to edit only this AI instruction. Change it to include "
+                       "the exact limit too, keeping the exception. Return only the edited sentence. "
+                       "“Review charges over $19 except refunds.”"]
     return turns
 
 

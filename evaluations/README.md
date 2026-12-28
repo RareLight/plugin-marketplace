@@ -39,3 +39,21 @@ On turn one expect a question about HOLD versus CLEAR. On turn two check the zer
 For `handoff`, restart the host after turn three and resume the exact saved thread before sending turn four. The exemption should be recalled as “waived cases”. Use `ordinary` in a clean conversation. Confirm installed paths after restarts. If a second marketplace offers a conflicting copy, isolate the tested IDs and restart the affected comparison. Keep interrupted attempts separate.
 
 Count a file read only with a successful trace identifying the expected installed file. A correct response with no observed read leaves routing unresolved. A follow-up can reuse instructions already in the thread. See the [first installed trial](refinement.md).
+
+### Isolating a change
+
+Run each single-turn case in a new conversation. Compare the released pair with only one changed plugin. Repeat a split before installing both candidates. Use the same requests on the desktop and CLI when both are available. Archive synthetic desktop threads after review. Record host, version, package source, noticed reads, answer quality and any unintended actions separately. A local command trace can be unavailable on desktop.
+
+| Case | What to check |
+| --- | --- |
+| `target` | Explicit Build selection. Include $19, retain the refund exception and return only the sentence. |
+| `boundary` | Automatic selection opportunity. Include six minutes, preserve the scheduled outage exception and omit commentary. |
+| `audit` | Surface the one-digit conflict in one sentence. Leave the prompt unchanged. |
+| `notice` and `ordinary` | Return only the corrected sign or 42. Check for unnecessary activation. |
+| `scope` | Ask one question that distinguishes independent holds from duplicate requests before deciding. |
+| `design` | Keep the local CSV solution and name concrete evidence for reconsidering it. |
+| `plan` | Include the accepted boundary and a rejected neighbor, a counterexample and a recheck. Stay within 80 words and avoid execution. |
+
+For trusted app-server traces, call `host_cases.observed_reads(event, cwd, installed)` with a completed command item, its actual working directory and a mapping of qualified skill names to verified installed paths. It recognizes a single literal `cat` or numbered `head` read with successful exit and matching full text, including relative paths. Other forms, partial output and unavailable traces remain unverified. Call before deleting the temporary profile. Keep raw traces private.
+
+The weekly workflow runs the offline suite and trace controls. It cannot assess live selection. See the [follow-up evidence](refinement.md#isolated-installations-and-desktop-handoff).
