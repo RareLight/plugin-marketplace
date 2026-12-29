@@ -67,6 +67,19 @@ class Integration(unittest.TestCase):
                 pairs = list(zip(cases[a], cases[b], strict=True))
                 self.assertEqual([i for i, (x, y) in enumerate(pairs, 1) if x != y], [turn])
 
+    def test_only_pause_supplies_an_action_for_hold(self):
+        from host_cases import scripts
+
+        cases = scripts()
+        label, pause = cases["label"], cases["pause"]
+        self.assertEqual(label[::2], cases["resolved"][::2])
+        self.assertEqual(pause[0], label[0] + " If the result is HOLD, the agent must also "
+                         "pause triage until the ID arrives.")
+        self.assertEqual(pause[1:], label[1:])
+        self.assertIn("different tool accepted zero", label[1])
+        self.assertIn("only test excerpt", label[1])
+        self.assertNotIn("pause", " ".join(label))
+
     def test_fresh_host_controls_are_independent_of_skill_names(self):
         from host_cases import scripts
 

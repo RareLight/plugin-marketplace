@@ -40,3 +40,8 @@ The [case guide](evaluations/README.md) and [offline tests](evaluations/test_lab
 - [x] Record [answer quality and observed reads](evaluations/desktop.md) separately. Add [offline controls](evaluations/test_lab.py) for desktop output truncation and the restart questions. Leave the unobserved automatic selection unresolved.
 
 On interruption, record the last completed configuration and next decision here. Keep private run and session identifiers under `evaluations/runs/`. Recheck package identities before resuming.
+
+## Stage 25 — Preserve meaning across a handoff
+
+- [x] Add [label and pause conversations](evaluations/host_cases.py) with an identical intervening review. Score clarification, repair, test advice and the final edit separately.
+- [x] Repeat the affected contrast and compare one temporary change with the released pair. [Retain the handoff and both releases](evaluations/meaning.md). Leave cross-model transfer and independent adjudication for Stage 26.

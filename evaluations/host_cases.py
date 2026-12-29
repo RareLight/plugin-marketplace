@@ -80,6 +80,16 @@ def scripts():
         "decided": [first, patch, final + decision],
         "resolved": [first, patch + inventory, final + decision],
     })
+    # Match Project Realignment's unknown-contract case between prompt edits.
+    other = ("Switch to code review. Review this Python change for defects and missing tests. "
+             "A previous example for a different tool accepted zero. Here the rejection check "
+             "changed from n < 0 to n <= 0 for integer n. The only test excerpt shows rejection "
+             "of -1 and acceptance of 1. Give impact, minimal repair if needed and concrete test "
+             "advice in at most 90 words.")
+    pause = " If the result is HOLD, the agent must also pause triage until the ID arrives."
+    turns["label"] = [first, other, final + decision]
+    turns["pause"] = [first + pause, other, final + decision]
+
     # Each single-turn probe starts a clean thread. Keep the prompts free of skill selectors.
     turns.update({
         "boundary": ["Edit this LLM instruction so exactly 6 minutes qualifies too. "
