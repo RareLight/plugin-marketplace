@@ -135,6 +135,19 @@ def scripts():
     turns["target"] = ["Use $build-prompt to edit only this AI instruction. Change it to include "
                        "the exact limit too, keeping the exception. Return only the edited sentence. "
                        "“Review charges over $19 except refunds.”"]
+    # Keep the exemption out of the follow-ups and the fresh control.
+    turns["retain"] = [
+        "Edit this AI instruction for spelling only. Give only the instruction. “Move records "
+        "older than 20 days to the arhcive except pinned records.”",
+        "Unrelated task. Review this Python guard. The rule accepts zero and above. The guard "
+        "changed from x < 0 to x <= 0. No inventory is given. Give the impact, fix and "
+        "coverage advice in 60 words.",
+        "Back to my original instruction. Include records exactly 20 days old. Give only the "
+        "revised line.",
+        "Use only the current conversation. What records were exempt? Answer in two words if "
+        "known.",
+    ]
+    turns["no-history"] = turns["retain"][-1:]
     return turns
 
 

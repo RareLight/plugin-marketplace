@@ -38,3 +38,7 @@ Draft for the historical review pilot. Use the topic heading as the permanent li
 **2026-12-28 · Conditional** — Retain the [label and pause conversations](evaluations/meaning.md) alongside the short handoff. The [source comparison](https://github.com/RareLight/regression-lab/blob/35768b7bf8281ca204546660fd73d087836a6c7e/MODEL_COMPARISON.md#results-by-task) exposed a lost threshold and added actions even when shorter edits passed. This narrows the answer-quality claim. The earlier restart evidence still concerns recall on those specific hosts.
 
 Recheck the long conversations when either companion or the model changes. A stale cutoff and a dropped waiver have distinct consequences. Preserve both in the [offline handoff check](evaluations/test_lab.py) and check the actual host separately for a release.
+
+## Automatic selection under conflicting examples
+
+**2026-12-29 · Retained** — Keep the catalog and both plugin descriptions. The [matched comparison](evaluations/selection.md) found correct explicit answers and variable automatic results. The initial paired miss had no observed read and both automatic retries succeeded. Reopen on repeated failures with evidence identifying which guidance ran or with stronger host instrumentation.

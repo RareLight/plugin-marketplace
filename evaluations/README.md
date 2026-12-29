@@ -81,3 +81,5 @@ For trusted app-server traces, call `host_cases.read_evidence(event, cwd, instal
 - A truncated `cat`, unexpected line count, pipeline, different file, failed command or missing trace earns no credit. Distinguish an unclassified command from no command. Neither proves a skill was inactive. A read alone cannot show whether the model followed the instructions.
 
 The weekly workflow runs the offline suite and trace controls. It cannot assess live selection. See the [follow-up evidence](refinement.md#isolated-installations-and-desktop-handoff).
+
+For a fresh threshold and intervening task, run `retain` in order and `no-history` separately. See the [automatic selection comparison](selection.md) for the expected distinction between the threshold, recall, unsupported coverage and observed reads.

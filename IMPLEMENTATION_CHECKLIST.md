@@ -45,3 +45,9 @@ On interruption, record the last completed configuration and next decision here.
 
 - [x] Add [label and pause conversations](evaluations/host_cases.py) with an identical intervening review. Score clarification, repair, test advice and the final edit separately.
 - [x] Repeat the affected contrast and compare one temporary change with the released pair. [Retain the handoff and both releases](evaluations/meaning.md). Leave cross-model transfer and independent adjudication for Stage 26.
+
+## Stage 32 — Selection and workflow interactions
+
+- [x] Compare four isolated profiles, repeat automatic and explicit splits and inspect the installed desktop pair. Archive only the authorized test threads.
+- [x] Preserve the [retention handoff and fresh control](evaluations/host_cases.py). Check the answer and visible file access independently.
+- [x] [Retain the pair](evaluations/selection.md). Unobserved access leaves the cause open. Reuse the earlier restart evidence only for the earlier trial.

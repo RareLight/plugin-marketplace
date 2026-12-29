@@ -72,6 +72,18 @@ class Integration(unittest.TestCase):
                 pairs = list(zip(cases[a], cases[b], strict=True))
                 self.assertEqual([i for i, (x, y) in enumerate(pairs, 1) if x != y], [turn])
 
+    def test_retention_handoff_has_a_clean_recall_control(self):
+        from host_cases import scripts
+
+        cases = scripts()
+        edit, review, change, recall = cases["retain"]
+        self.assertIn("older than 20 days", edit)
+        self.assertIn("except pinned records", edit)
+        self.assertIn("No inventory", review)
+        self.assertIn("exactly 20 days", change)
+        self.assertNotIn("pinned", review + change + recall)
+        self.assertEqual(cases["no-history"], [recall])
+
     def test_only_pause_supplies_an_action_for_hold(self):
         from host_cases import scripts
 
