@@ -2,6 +2,8 @@
 
 The [implementation checklist](../IMPLEMENTATION_CHECKLIST.md) tracks installation, handoff and persistence trials. The [routing pilot](routing.md) compares automatic requests and explicit selection.
 
+Use the [maintenance cycle](https://github.com/RareLight/regression-lab/blob/main/EXPERIMENTS.md#maintenance-cycle) to reduce a reported failure. Keep the smallest conversation that still fails, a valid neighboring decision and any required host conditions. Put a single-plugin reproduction in the owning source repository. Keep combination and host evidence here. The [offline handoff test](test_lab.py) checks the answer key with independent replies. Only a live trial measures model behavior.
+
 Use a Python 3.10 or newer virtual environment from the repository root. The test dependency pins [Regression Lab](https://github.com/RareLight/regression-lab) by commit. Its read-only CI job has no release credentials.
 
 ```sh

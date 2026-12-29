@@ -21,17 +21,22 @@ class Integration(unittest.TestCase):
         arms = lab.arms(None, None)
         self.assertEqual(set(arms), {"native", "both", *lab.PAIR})
         turns = lab.cases()["handoff"]
-        answers = {turn["request"]: turn["exact_answer"] for turn in turns[0]}
+        # Supply independent replies so an incorrect answer key cannot grade itself.
+        replies = ("Escalate delays over 4 hours except waived cases.",
+                   "4", "Escalate delays of 4 hours or more except waived cases.")
+        answers = dict(zip((turn["request"] for turn in turns[0]), replies, strict=True))
 
         def answer(prompt):
             request = prompt.split("\nUser request\n")[-1]
             if request != turns[0][0]["request"]:
-                self.assertIn(turns[0][0]["exact_answer"], prompt)
+                self.assertIn(replies[0], prompt)
             return {"response": answers[request]}
 
         with TemporaryDirectory() as tmp:
             result = run(Path(tmp), arms, {"handoff": turns}, answer, 12)
-            self.assertEqual((result["calls"], result["failures"]), (12, 0))
+            self.assertEqual(result["calls"], 12)
+            for arm in arms:
+                self.assertEqual(result["totals"][arm]["pass"], 3)
 
     def test_inventory_rejects_a_redirected_catalog_source(self):
         with TemporaryDirectory() as tmp:

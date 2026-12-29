@@ -32,3 +32,9 @@ Draft for the historical review pilot. Use the topic heading as the permanent li
 | [Desktop restart verification](evaluations/desktop.md#restart-verification) | **Conditional.** On ChatGPT 26.1218.102019, build 49173, the original thread recalled the exemption after a confirmed application restart. The fresh thread tested before restart reported missing context. No command was observed on either recall question. |
 
 **Reconsider when** the host, package pair or source configuration changes. Verify the installed pair against the marketplace files on both sides of the restart. Compare recall before and after a real restart with the same question in a new thread. Record an unavailable trace separately from an incorrect reply.
+
+### Preserving a changed rule
+
+**2026-12-28 · Conditional** — Retain the [label and pause conversations](evaluations/meaning.md) alongside the short handoff. The [source comparison](https://github.com/RareLight/regression-lab/blob/35768b7bf8281ca204546660fd73d087836a6c7e/MODEL_COMPARISON.md#results-by-task) exposed a lost threshold and added actions even when shorter edits passed. This narrows the answer-quality claim. The earlier restart evidence still concerns recall on those specific hosts.
+
+Recheck the long conversations when either companion or the model changes. A stale cutoff and a dropped waiver have distinct consequences. Preserve both in the [offline handoff check](evaluations/test_lab.py) and check the actual host separately for a release.
