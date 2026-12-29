@@ -31,6 +31,12 @@ The draft register separates [skill access](DECISIONS.md#skill-selection-and-par
 
 ## Evidence and limits
 
-The [case guide](evaluations/README.md) and [offline tests](evaluations/test_lab.py) cover matched requests, catalog faults and the difference between full, partial and unverified reads. The [pilot](evaluations/routing.md#handoffs-and-persistence) reached 48 installed replies and the supplied-text suite completed 16. Only Build had a proposed edit. No second candidate, release or new ZIP comparison applied. The [desktop evidence](evaluations/refinement.md#isolated-installations-and-desktop-handoff) predates this pair. Desktop restart remains untested.
+The [case guide](evaluations/README.md) and [offline tests](evaluations/test_lab.py) cover matched requests, catalog faults and the difference between full, partial and unverified reads. The [pilot](evaluations/routing.md#handoffs-and-persistence) reached 48 installed replies and the supplied-text suite completed 16. Only Build had a proposed edit. No second candidate, release or new ZIP comparison applied. The [earlier desktop evidence](evaluations/refinement.md#isolated-installations-and-desktop-handoff) predates this pair.
+
+## Stage 24 desktop verification
+
+- [x] Match both enabled packages to the catalog before and after restart. Compare the same 12 requests in six conversations per host on desktop and the bundled CLI.
+- [x] Verify application restart, original thread identity, correct recall and a separate fresh-thread control. Archive all six synthetic desktop threads.
+- [x] Record [answer quality and observed reads](evaluations/desktop.md) separately. Add [offline controls](evaluations/test_lab.py) for desktop output truncation and the restart questions. Leave the unobserved automatic selection unresolved.
 
 On interruption, record the last completed configuration and next decision here. Keep private run and session identifiers under `evaluations/runs/`. Recheck package identities before resuming.

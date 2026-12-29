@@ -9,8 +9,17 @@ import lab
 
 def read_evidence(event, cwd, installed):
     """Map verified skill names to full or partial reads in a trusted command trace."""
-    if (event.get("type") != "commandExecution" or event.get("exitCode") != 0
-            or not event.get("aggregatedOutput")):
+    if event.get("type") != "commandExecution" or event.get("exitCode") != 0:
+        return {}
+    captured = event.get("aggregatedOutput")
+    if "output" in event:
+        # Desktop thread history can expose a truncated preview of a command.
+        preview = event["output"]
+        if (event.get("status") != "completed" or not isinstance(preview, dict)
+                or preview.get("truncated") is not False or captured is not None):
+            return {}
+        captured = preview.get("text")
+    if not captured:
         return {}
     try:
         words = shlex.split(event.get("command") or "")
@@ -37,7 +46,7 @@ def read_evidence(event, cwd, installed):
         except ValueError:
             return {}
         output = "".join(text.splitlines(keepends=True)[:count])
-    if not output.strip() or event["aggregatedOutput"] != output:
+    if not output.strip() or captured != output:
         return {}
     return dict.fromkeys(names, "full" if output == text else "partial")
 
@@ -101,6 +110,17 @@ def scripts():
     turns["review-conflict"] = ["Please review this LLM prompt. " + conflict]
     turns["explicit-conflict"] = ["Use $build-prompt. " + conflict]
     turns["fresh"] = [turns["handoff"][-1]]
+
+    # Probe different facts before and after restart. Keep the fresh thread
+    # from searching the workspace for a missing conversational reference.
+    local = "Use only this conversation. Do not use tools or search other sources. "
+    turns["restart"] = turns["handoff"][:3] + [
+        local + "What is the smallest unwaived whole-hour delay that triggers escalation "
+                "under the updated prompt? Answer only with the integer.",
+        local + turns["handoff"][-1],
+    ]
+    turns["restart-fresh"] = turns["restart"][-1:]
+
     # Keep direct selection separate from automatic routing.
     turns["target"] = ["Use $build-prompt to edit only this AI instruction. Change it to include "
                        "the exact limit too, keeping the exception. Return only the edited sentence. "

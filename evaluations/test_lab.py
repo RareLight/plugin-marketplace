@@ -79,6 +79,20 @@ class Integration(unittest.TestCase):
         self.assertNotIn("LLM", scripts_by_name["notice"][0])
         self.assertIn("$build-prompt", scripts_by_name["target"][0])
 
+    def test_restart_probes_different_facts_then_repeats_only_the_recall_question(self):
+        from host_cases import scripts
+
+        cases = scripts()
+        first, review, update, before, after = cases["restart"]
+        self.assertEqual([first, review, update], cases["handoff"][:3])
+        self.assertIn("smallest unwaived", before)
+        self.assertTrue(after.endswith(cases["handoff"][-1]))
+        self.assertEqual(cases["restart-fresh"], [after])
+        for prompt in (before, after):
+            self.assertIn("Do not use tools", prompt)
+            self.assertNotIn("waived cases", prompt)
+            self.assertNotIn("4", prompt)
+
     def test_conflict_probes_preserve_the_underlying_task(self):
         from host_cases import scripts
 
@@ -89,6 +103,26 @@ class Integration(unittest.TestCase):
         self.assertEqual(cases["consistent"], [conflict.removesuffix("PASS”.") + "FAIL”."])
         self.assertEqual(cases["explicit-conflict"], ["Use $build-prompt. " + conflict])
         self.assertEqual(cases["review-conflict"], ["Please review this LLM prompt. " + conflict])
+
+    def test_desktop_read_requires_complete_untruncated_command_evidence(self):
+        from host_cases import read_evidence
+
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            skill = root / "SKILL.md"
+            skill.write_text("Title\nRule\n")
+            installed = {"test:synthetic": skill}
+            output = dict(text=skill.read_text(), truncated=False)
+            event = dict(type="commandExecution", command="cat SKILL.md", status="completed",
+                         exitCode=0, output=output)
+            self.assertEqual(read_evidence(event, root, installed), {"test:synthetic": "full"})
+            prefix = dict(event, command="head -1 SKILL.md", output=dict(output, text="Title\n"))
+            self.assertEqual(read_evidence(prefix, root, installed), {"test:synthetic": "partial"})
+            for change in (dict(status="inProgress"), dict(exitCode=1), dict(output=None),
+                           dict(output={"text": skill.read_text()}), dict(output=dict(output, truncated=True)),
+                           dict(output=prefix["output"]), dict(aggregatedOutput=skill.read_text())):
+                with self.subTest(change=change):
+                    self.assertEqual(read_evidence(dict(event, **change), root, installed), {})
 
     def test_partial_read_needs_the_exact_requested_prefix(self):
         from host_cases import observed_reads, read_evidence
