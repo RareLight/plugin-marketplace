@@ -1,6 +1,6 @@
 # Desktop integration and persistence pilot
 
-**The desktop handoff survived a full application restart.** Before restart the thread identified four hours as the new threshold. After restart it recalled “waived cases” exactly. A fresh thread given the same recall question before restart reported “Unknown exemption”. Keep the [two recall questions](README.md#desktop-restart-comparison) separate so the threshold probe does not repeat the exemption.
+**The desktop handoff survived a full application restart.** Before restart the thread identified four hours as the new threshold. After restart it recalled “waived cases” exactly. A fresh thread given the same recall question before restart reported “Unknown exemption”. Keep the [two recall questions](../README.md#desktop-restart-comparison) separate so the threshold probe does not repeat the exemption.
 
 ## Installation and comparison
 

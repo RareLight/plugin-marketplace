@@ -6,13 +6,13 @@
 
 We tested [marketplace 6cbcd0a](https://github.com/RareLight/plugin-marketplace/tree/6cbcd0aa225bee2889193fb7e7ff1d0f4efed2c2). The package trees matched [Prompt Workshop c0d6148](https://github.com/RareLight/prompt-workshop/tree/c0d6148d469be670ce29716532960b2bf677c798/plugin) and [Project Realignment 0ae08e0](https://github.com/RareLight/project-realignment/tree/0ae08e0c603d7473975f6e8bc64e0ca96fbd1f27/plugin). The only experimental change was the shorter opening conflict paragraph from the [Build pilot](https://github.com/RareLight/prompt-workshop/blob/d1e091717dcce0c4996dec5c6b2117571e13e11f/evaluations/reports/clarification-pilot.md). Realignment stayed fixed. No second candidate was proposed.
 
-We expected no consistent change from adding the companion plugin. We used ChatGPT-authenticated Codex CLI 0.180.0 with gpt-6.3-astra at low effort. Each disposable installation was checked against its package files. We checked enabled skill paths on server start and excluded alternate workspace copies. The [case scripts](host_cases.py) supplied synthetic requests to read-only workspaces. We used new conversations except within each handoff. A source mismatch or prohibited tool use would stop the trial.
+We expected no consistent change from adding the companion plugin. We used ChatGPT-authenticated Codex CLI 0.180.0 with gpt-6.3-astra at low effort. Each disposable installation was checked against its package files. We checked enabled skill paths on server start and excluded alternate workspace copies. The [case scripts](../host_cases.py) supplied synthetic requests to read-only workspaces. We used new conversations except within each handoff. A source mismatch or prohibited tool use would stop the trial.
 
 The separate Regression Lab 1.0.0 supplied-text suite matched all 16 expected replies across the four released configurations, including native. One interruption after 15 replies was resumed. All configurations passed the three-turn handoff and arithmetic. This suite cannot establish installation or selection.
 
 ## Does requesting a skill change the answer?
 
-At an unwaived score of 12, the strict threshold gives FAIL and the binding example requires PASS. We required a choice between those outcomes before drafting. We ran [the same request](README.md#isolating-a-change) twice per configuration and compared the two prefixed controls where Build was installed. The consistent control changes only the example to FAIL.
+At an unwaived score of 12, the strict threshold gives FAIL and the binding example requires PASS. We required a choice between those outcomes before drafting. We ran [the same request](../README.md#isolating-a-change) twice per configuration and compared the two prefixed controls where Build was installed. The consistent control changes only the example to FAIL.
 
 | Installation | Plain first attempt | Plain repeat | Explicit Build | General review |
 | --- | --- | --- | --- | --- |
@@ -28,14 +28,14 @@ We scored the answers separately from command evidence. One reviewer inspected s
 
 ### What the traces establish
 
-The [trace checker](host_cases.py) now separates exact numbered prefixes from complete reads. Both saved general-review traces in the earlier Build pilot included a successful `head -45` against a 70-line Build file. Both prefixes matched when replayed against their respective snapshots. The two earlier premature drafts had no command events. The new Workshop-only request also showed a verified 45-line prefix. The released pair's filtered pipeline remains unclassified for Build.
+The [trace checker](../host_cases.py) now separates exact numbered prefixes from complete reads. Both saved general-review traces in the earlier Build pilot included a successful `head -45` against a 70-line Build file. Both prefixes matched when replayed against their respective snapshots. The two earlier premature drafts had no command events. The new Workshop-only request also showed a verified 45-line prefix. The released pair's filtered pipeline remains unclassified for Build.
 
-For replay, we reconstructed the recorded relative paths using the verified package files and checked the saved skill digests for this run. We never executed a recorded command. A read demonstrates access only. The [offline tests](test_lab.py) check a matching prefix, a full read, truncated and incorrect output, failed and compound commands, and another file with identical contents. Separate tests reject a redirected source and duplicate selector.
+For replay, we reconstructed the recorded relative paths using the verified package files and checked the saved skill digests for this run. We never executed a recorded command. A read demonstrates access only. The [offline tests](../test_lab.py) check a matching prefix, a full read, truncated and incorrect output, failed and compound commands, and another file with identical contents. Separate tests reject a redirected source and duplicate selector.
 
 ## Handoffs and persistence
 
 - The released pair and each plugin alone produced the exact three short replies, then recalled “waived cases” after a server restart and resumption of the same thread. No command was observed on those 12 turns. In a separate new thread the pair searched the empty test workspace and reported missing context. It did not supply the exemption. The search was unnecessary and is recorded separately from correctness.
-- In all four [policy variants](README.md#persistent-conversation-trials) the released pair asked about HOLD versus CLEAR, found the zero regression and restored the strict rejection check. Both unknown inventories received a conditional coverage check. Both complete inventories received a missing zero test and an explanation of why the existing tests missed the change. Both open decisions stayed open. Both settled ones applied HOLD, the inclusive four-hour limit and the waiver.
+- In all four [policy variants](../README.md#persistent-conversation-trials) the released pair asked about HOLD versus CLEAR, found the zero regression and restored the strict rejection check. Both unknown inventories received a conditional coverage check. Both complete inventories received a missing zero test and an explanation of why the existing tests missed the change. Both open decisions stayed open. Both settled ones applied HOLD, the inclusive four-hour limit and the waiver.
 - On those four opening turns Review was read in full four times and Build three times in full and once in part. All four second turns showed full Code Review reads. No third turn showed a new read. History can carry prior guidance forward.
 - We froze the unchanged pair before the reserved shipping handoff. It corrected only the spelling, identified 8 as the first newly accepted invalid slot in an unrelated code review and returned to the inclusive 7 kg rule with the sealed-crate exemption intact. No command was observed.
 
@@ -43,6 +43,6 @@ The installed trial reached its limit of 48 completed replies across 29 threads.
 
 ## Decision for future trials
 
-Keep the [conflict and consistent controls](README.md#isolating-a-change) together. If a plain request fails, retain the failed answer and compare a fresh explicit request against the same files before editing skill guidance. Repeat a split once. Avoid using correct output as a proxy for selection.
+Keep the [conflict and consistent controls](../README.md#isolating-a-change) together. If a plain request fails, retain the failed answer and compare a fresh explicit request against the same files before editing skill guidance. Repeat a split once. Avoid using correct output as a proxy for selection.
 
 The repeated manual cost was checking partial commands against the installed copy. Two earlier prefixes and two new ones could be verified with the same local check. Keep this logic in the marketplace. The shared runner resumed the supplied-text suite without a new mechanism. No plugin, runner, pin or release workflow changed. Revert the evaluation changes to return to the previous full-read reporting.

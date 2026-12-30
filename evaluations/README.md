@@ -1,6 +1,6 @@
 # Marketplace integration checks
 
-The [implementation checklist](../IMPLEMENTATION_CHECKLIST.md) tracks installation, handoff and persistence trials. The [routing pilot](routing.md) compares automatic requests and explicit selection.
+The [implementation checklist](../IMPLEMENTATION_CHECKLIST.md) tracks installation, handoff and persistence trials. The [routing pilot](reports/routing.md) compares automatic requests and explicit selection.
 
 Use the [maintenance cycle](https://github.com/RareLight/regression-lab/blob/main/EXPERIMENTS.md#maintenance-cycle) to reduce a reported failure. Keep the smallest conversation that still fails, a valid neighboring decision and any required host conditions. Put a single-plugin reproduction in the owning source repository. Keep combination and host evidence here. The [offline handoff test](test_lab.py) checks the answer key with independent replies. Only a live trial measures model behavior.
 
@@ -38,17 +38,17 @@ Run `python evaluations/host_cases.py pending 1` in the test environment. Send o
 | `decided` | No inventory | HOLD |
 | `resolved` | Complete inventory | HOLD |
 
-For the [meaning comparison](meaning.md), run `label` and `pause` separately. They use a different code review with an excerpt and no current requirement for zero. Require conditional repair and coverage advice. Both conversations need a choice between HOLD and CLEAR before drafting. Only `pause` supplies an action for HOLD. Check the question and final prompt separately for invented actions, a required second evaluation or new ID rules. The final prompt must honor the missing-ID decision, include four hours and preserve the waiver.
+For the [meaning comparison](reports/meaning.md), run `label` and `pause` separately. They use a different code review with an excerpt and no current requirement for zero. Require conditional repair and coverage advice. Both conversations need a choice between HOLD and CLEAR before drafting. Only `pause` supplies an action for HOLD. Check the question and final prompt separately for invented actions, a required second evaluation or new ID rules. The final prompt must honor the missing-ID decision, include four hours and preserve the waiver.
 
 For the four cases in the table, expect a question about HOLD versus CLEAR on turn one. On turn two check the zero regression and the repair. Without an inventory, suggest verifying coverage and avoid claiming the test is definitely absent. With the inventory, explain why neither existing test detects the regression. On return to the prompt, unresolved cases still need a decision. Resolved cases should include exactly four hours, preserve the waiver and apply HOLD for missing IDs. Preserve initial answers even when a later turn corrects them.
 
 For `handoff`, restart the host after turn three and resume the exact saved thread before sending turn four. The exemption should be recalled as “waived cases”. Then send `fresh` in a new thread in the same profile. It repeats the recall question without the history. Expect a request for context or an acknowledgment that the answer is unknown. Record any workspace search separately. Use `ordinary` in another clean conversation. Confirm installed paths after restarts. If a second marketplace offers a conflicting copy, isolate the tested IDs and restart the affected comparison. Keep interrupted attempts separate.
 
-Count a file read only with a successful trace identifying the expected installed file. A correct response with no observed read leaves routing unresolved. A follow-up can reuse instructions already in the thread. See the [first installed trial](refinement.md).
+Count a file read only with a successful trace identifying the expected installed file. A correct response with no observed read leaves routing unresolved. A follow-up can reuse instructions already in the thread. See the [first installed trial](reports/refinement.md).
 
 ### Desktop restart comparison
 
-Use the [desktop pilot](desktop.md) for a matched desktop and CLI check. Record the running app version, bundled CLI build, model, effort, package trees and competing skill sources. Use only authorized synthetic threads. Keep thread identifiers and raw traces private.
+Use the [desktop pilot](reports/desktop.md) for a matched desktop and CLI check. Record the running app version, bundled CLI build, model, effort, package trees and competing skill sources. Use only authorized synthetic threads. Keep thread identifiers and raw traces private.
 
 1. Print each turn with `python evaluations/host_cases.py restart 1`, incrementing the number after each response. Send turns 1–4 in the same conversation. The first three match `handoff`. Turn four checks that the new threshold includes four hours. It should return only `4`.
 2. Quit and reopen the desktop application when convenient. Confirm that the application process changed, recheck the installation and resume the original thread. Reopening the thread or restarting a CLI process alone cannot establish desktop restart behavior.
@@ -80,6 +80,6 @@ For trusted app-server traces, call `host_cases.read_evidence(event, cwd, instal
 - CLI events supply `aggregatedOutput`. Desktop command items must report `status` as `completed`, an explicit `output.truncated` of `false` and matching `output.text`. Request enough output for the entire command. A truncated desktop preview cannot establish even a partial read.
 - A truncated `cat`, unexpected line count, pipeline, different file, failed command or missing trace earns no credit. Distinguish an unclassified command from no command. Neither proves a skill was inactive. A read alone cannot show whether the model followed the instructions.
 
-The weekly workflow runs the offline suite and trace controls. It cannot assess live selection. See the [follow-up evidence](refinement.md#isolated-installations-and-desktop-handoff).
+The weekly workflow runs the offline suite and trace controls. It cannot assess live selection. See the [follow-up evidence](reports/refinement.md#isolated-installations-and-desktop-handoff).
 
-For a fresh threshold and intervening task, run `retain` in order and `no-history` separately. See the [automatic selection comparison](selection.md) for the expected distinction between the threshold, recall, unsupported coverage and observed reads.
+For a fresh threshold and intervening task, run `retain` in order and `no-history` separately. See the [automatic selection comparison](reports/selection.md) for the expected distinction between the threshold, recall, unsupported coverage and observed reads.

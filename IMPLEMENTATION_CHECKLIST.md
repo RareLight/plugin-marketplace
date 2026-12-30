@@ -2,11 +2,11 @@
 
 The draft register separates [skill access](DECISIONS.md#skill-selection-and-partial-file-reads) from [conversation continuity and desktop restart](DECISIONS.md#handoff-continuity-and-desktop-restart).
 
-**Completed pilot.** The [routing report](evaluations/routing.md) records the installed comparisons, interruptions and decision to retain both released packages. Use the [Regression Lab plan](https://github.com/RareLight/regression-lab/blob/main/IMPLEMENTATION_CHECKLIST.md) for matched comparisons. Keep installation, routing evidence, persistent conversations and publication checks in the marketplace.
+**Completed pilot.** The [routing report](evaluations/reports/routing.md) records the installed comparisons, interruptions and decision to retain both released packages. Use the [Regression Lab plan](https://github.com/RareLight/regression-lab/blob/main/IMPLEMENTATION_CHECKLIST.md) for matched comparisons. Keep installation, routing evidence, persistent conversations and publication checks in the marketplace.
 
 ## 1. Freeze the comparison
 
-- [x] Review the [previous handoffs](evaluations/refinement.md). Define protected behavior, unacceptable side effects, stop conditions and limits on repeats. Reserve a fresh handoff before tuning. Treat previously observed requests as regression controls.
+- [x] Review the [previous handoffs](evaluations/reports/refinement.md). Define protected behavior, unacceptable side effects, stop conditions and limits on repeats. Reserve a fresh handoff before tuning. Treat previously observed requests as regression controls.
 - [x] Record source commits, marketplace revision, package trees, installed versions, enabled selectors and host settings. Verify the installed files against the tested sources. Exclude duplicate skill sources from disposable profiles.
 - [x] Start with the released pair. Change one plugin at a time while keeping its companion fixed, then test the proposed pair. Use each plugin alone and a no-plugin control to isolate interactions. Reuse identical requests and settings where the host permits.
 
@@ -31,23 +31,23 @@ The draft register separates [skill access](DECISIONS.md#skill-selection-and-par
 
 ## Evidence and limits
 
-The [case guide](evaluations/README.md) and [offline tests](evaluations/test_lab.py) cover matched requests, catalog faults and the difference between full, partial and unverified reads. The [pilot](evaluations/routing.md#handoffs-and-persistence) reached 48 installed replies and the supplied-text suite completed 16. Only Build had a proposed edit. No second candidate, release or new ZIP comparison applied. The [earlier desktop evidence](evaluations/refinement.md#isolated-installations-and-desktop-handoff) predates this pair.
+The [case guide](evaluations/README.md) and [offline tests](evaluations/test_lab.py) cover matched requests, catalog faults and the difference between full, partial and unverified reads. The [pilot](evaluations/reports/routing.md#handoffs-and-persistence) reached 48 installed replies and the supplied-text suite completed 16. Only Build had a proposed edit. No second candidate, release or new ZIP comparison applied. The [earlier desktop evidence](evaluations/reports/refinement.md#isolated-installations-and-desktop-handoff) predates this pair.
 
 ## Stage 24 desktop verification
 
 - [x] Match both enabled packages to the catalog before and after restart. Compare the same 12 requests in six conversations per host on desktop and the bundled CLI.
 - [x] Verify application restart, original thread identity, correct recall and a separate fresh-thread control. Archive all six synthetic desktop threads.
-- [x] Record [answer quality and observed reads](evaluations/desktop.md) separately. Add [offline controls](evaluations/test_lab.py) for desktop output truncation and the restart questions. Leave the unobserved automatic selection unresolved.
+- [x] Record [answer quality and observed reads](evaluations/reports/desktop.md) separately. Add [offline controls](evaluations/test_lab.py) for desktop output truncation and the restart questions. Leave the unobserved automatic selection unresolved.
 
 On interruption, record the last completed configuration and next decision here. Keep private run and session identifiers under `evaluations/runs/`. Recheck package identities before resuming.
 
 ## Stage 25 — Preserve meaning across a handoff
 
 - [x] Add [label and pause conversations](evaluations/host_cases.py) with an identical intervening review. Score clarification, repair, test advice and the final edit separately.
-- [x] Repeat the affected contrast and compare one temporary change with the released pair. [Retain the handoff and both releases](evaluations/meaning.md). Leave cross-model transfer and independent adjudication for Stage 26.
+- [x] Repeat the affected contrast and compare one temporary change with the released pair. [Retain the handoff and both releases](evaluations/reports/meaning.md). Leave cross-model transfer and independent adjudication for Stage 26.
 
 ## Stage 32 — Selection and workflow interactions
 
 - [x] Compare four isolated profiles, repeat automatic and explicit splits and inspect the installed desktop pair. Archive only the authorized test threads.
 - [x] Preserve the [retention handoff and fresh control](evaluations/host_cases.py). Check the answer and visible file access independently.
-- [x] [Retain the pair](evaluations/selection.md). Unobserved access leaves the cause open. Reuse the earlier restart evidence only for the earlier trial.
+- [x] [Retain the pair](evaluations/reports/selection.md). Unobserved access leaves the cause open. Reuse the earlier restart evidence only for the earlier trial.

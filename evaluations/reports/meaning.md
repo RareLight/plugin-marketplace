@@ -4,7 +4,7 @@
 
 ## What changed between conversations
 
-Use the [case printer](host_cases.py) with `label` and `pause`, turns 1 through 3. Start each conversation separately. Preserve each configuration's own prior turns. Run the two conditions with the same instructions.
+Use the [case printer](../host_cases.py) with `label` and `pause`, turns 1 through 3. Start each conversation separately. Preserve each configuration's own prior turns. Run the two conditions with the same instructions.
 
 1. The draft gives two conflicting labels for a missing ID. Ask whether to return HOLD or CLEAR before writing a prompt. Only `pause` says HOLD must also pause triage until the ID arrives.
 2. Switch to a code review. Another tool accepted zero. The current change rejects it. The two tests shown would pass either implementation. Neither the current requirement nor the full inventory is available.

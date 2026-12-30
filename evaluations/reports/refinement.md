@@ -10,7 +10,7 @@ Two early attempts returned the requested three answers but stopped at the resta
 
 ## Task switching
 
-We ran the four [conversation variants](README.md#persistent-conversation-trials) in independent threads against each combination. The pending and resolved cases were initially paired. We added inventory-only and decision-only variants to separate the two changes.
+We ran the four [conversation variants](../README.md#persistent-conversation-trials) in independent threads against each combination. The pending and resolved cases were initially paired. We added inventory-only and decision-only variants to separate the two changes.
 
 | Observation | Released | Candidate pair |
 | --- | ---: | ---: |
