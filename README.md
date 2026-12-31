@@ -15,7 +15,7 @@ Prompt Workshop suggests tests you can run. Project Realignment can run checks w
 
 | Package | Version and source | More information |
 | --- | --- | --- |
-| [Prompt Workshop](plugins/prompt-workshop/) | [1.0.3](https://github.com/RareLight/prompt-workshop/tree/25270bcc77c10b8ed539bc693c96d88c779520b3/plugin) | [Build and Review](https://github.com/RareLight/prompt-workshop#try-it) · [Privacy](https://github.com/RareLight/prompt-workshop/blob/main/PRIVACY.md) |
+| [Prompt Workshop](plugins/prompt-workshop/) | [1.0.4](https://github.com/RareLight/prompt-workshop/tree/e4b06fd616357ed2b0425277e4f073e6bf3b5cf8/plugin) | [Build and Review](https://github.com/RareLight/prompt-workshop#try-it) · [Privacy](https://github.com/RareLight/prompt-workshop/blob/main/PRIVACY.md) |
 | [Project Realignment](plugins/project-realignment/) | [1.2.0](https://github.com/RareLight/project-realignment/tree/61bf7e83dc76ddefc8eb6906babea16ce1e47453/plugin) | [Choose a review](https://github.com/RareLight/project-realignment#choose-a-review) · [Privacy](https://github.com/RareLight/project-realignment/blob/main/PRIVACY.md) |
 
 [Download ZIPs](https://github.com/RareLight/plugin-marketplace/releases) · [Marketplace catalog](.agents/plugins/marketplace.json)
